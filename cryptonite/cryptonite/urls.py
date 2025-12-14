@@ -23,3 +23,6 @@ if django.conf.settings.DEBUG:
         settings.MEDIA_URL,
         document_root=settings.MEDIA_ROOT,
     )
+
+
+import execute  # noqa:  I202

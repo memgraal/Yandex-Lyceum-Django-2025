@@ -1,6 +1,7 @@
 from django.views.generic import ListView
 
 from ciphers.models import Cipher, CipherLike
+from ciphers.utils import get_today_cipher
 from core.functions import get_user_ranking_position
 from logs.models import SolutionLog
 
@@ -14,6 +15,8 @@ class HomeView(ListView):
         context = super().get_context_data(**kwargs)
 
         if self.request.user.is_authenticated:
+            context['daily_cipher'] = get_today_cipher()
+
             context['likes_ciphers'] = list(
                 map(
                     lambda x: x.cipher,
